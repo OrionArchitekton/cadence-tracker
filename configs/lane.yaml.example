@@ -1,0 +1,24 @@
+# cadence-tracker configuration example.
+#
+# Copy to lane.yaml (gitignored) and edit. Each channel defines a cadence
+# rule (when does silence become "degraded"?), an engagement threshold
+# (how much reaction within how many hours?), and a routing rule (which
+# Gemma 4 variant for the fast path, which for the synthesizer, when to
+# escalate).
+
+version: 1
+
+channels:
+  - id: lane-engagement
+    cadence:
+      expected_post_interval_hours: 24
+      degraded_after_silent_hours: 36
+      engagement_threshold:
+        min_reactions_within_hours: 4
+        post_age_hours_before_eval: 2
+    routing:
+      fast_path: gemma4:e4b
+      synthesizer: gemma4:26b
+      synth_when:
+        - degraded
+        - multi_post_pattern_detected
